@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumi IA | Seu Assistente Digital</title>
+    <link rel="stylesheet" href="style.css">
+   <!--<link rel="preconnect" href="https://fonts.googleapis.com">--->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="main-wrapper">
+    <!-- SIDEBAR COM HISTÓRICO -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h3>📋 Histórico</h3>
+            <button onclick="limparHistoricoTodo()" class="btn-limpar-tudo">Limpar</button>
+        </div>
+        <div id="historico-lista"></div>
+    </aside>
+
+    <!-- APP PRINCIPAL -->
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="header">
+            <img src="lumi-ia.png" id="logo-lumina" alt="Lumi Logo" class="mini-logo">
+            <span class="lumi-name">LUMI</span>
+        </header>
+
+        <!-- CHAT -->
+        <main class="chat-area" id="chat-area">
+            <div id="mensagens-lista"></div>
+        </main>
+
+        <!-- INPUT -->
+        <footer class="input-section">
+            <div class="input-wrapper">
+                <button class="icon-btn" title="Adicionar Foto">📎</button>
+                <input 
+                    type="text" 
+                    id="texto-input" 
+                    placeholder="Pergunte qualquer coisa para a Lumi..." 
+                    onkeypress="if(event.key === 'Enter') perguntarLumina()"
+                >
+                <button class="icon-btn" onclick="iniciarMicrofone()" title="Usar Microfone">🎤</button>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

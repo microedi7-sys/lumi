@@ -1,0 +1,444 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #0d0e12;
+    color: #ffffff;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+}
+
+/* --- WRAPPER PRINCIPAL COM SIDEBAR --- */
+.main-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* --- SIDEBAR / HISTÓRICO --- */
+.sidebar {
+    width: 280px;
+    background-color: #edf5f8;
+    border-right: 1px solid #86b1b1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 2px 0 15px rgba(75, 8, 8, 0.3);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2d303e;
+}
+
+.sidebar-header h3 {
+    font-size: 0.85rem;
+    color: #888fb1;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+.btn-limpar-tudo {
+    background: transparent;
+    border: 1px solid #2d303e;
+    color: #888fb1;
+    font-size: 0.75rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-limpar-tudo:hover {
+    border-color: #ff4757;
+    color: #ff4757;
+    background: rgba(255, 71, 87, 0.1);
+}
+
+#historico-lista {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.historico-item {
+    background: #17181f;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.historico-item:hover {
+    background: #252a36;
+    border-color: #00f2fe;
+}
+
+.historico-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.historico-texto p {
+    font-size: 0.85rem;
+    color: #e0e0e0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.historico-texto small {
+    font-size: 0.7rem;
+    color: #261c53;
+}
+
+.btn-remover-item {
+    background: transparent;
+    border: none;
+    color: #888fb1;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: all 0.2s;
+}
+
+.btn-remover-item:hover {
+    color: #ff4757;
+}
+
+/* Scroll da sidebar */
+#historico-lista::-webkit-scrollbar {
+    width: 6px;
+}
+
+#historico-lista::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#historico-lista::-webkit-scrollbar-thumb {
+    background: #2d303e;
+    border-radius: 3px;
+}
+
+#historico-lista::-webkit-scrollbar-thumb:hover {
+    background: #00f2fe;
+}
+
+/* --- APP CONTAINER --- */
+.app-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+/* --- HEADER --- */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+    padding: 2px 0; 
+    margin-bottom: 5px;
+    flex-shrink: 0;
+}
+
+.mini-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.mini-logo:hover {
+    transform: scale(1.1);
+}
+/* estilo do nome da Lumi */
+
+/* <weight>: Use a value from 400 to 700 */
+/*<uniquifier>: Use a unique and descriptive class name */
+
+.google-sans-<uniquifier> {
+  font-family: "Google Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+  font-variation-settings:
+    "GRAD" 0;
+}
+
+
+
+.lumi-name:hover {
+    filter: drop-shadow(0 0 16px rgba(0, 242, 254, 0.8));
+    letter-spacing: 4px;
+}
+
+/* --- CHAT AREA da lumi --- */
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+   background: linear-gradient(135deg, rgba(255, 255, 255, 0.966) 0%, rgb(241, 235, 235) 100%), 
+                url('fundo-conexoes.png');
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#mensagens-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.user-message p {
+    background: transparent; /*linear-gradient(135deg, #00f2fe 0%, #0099cc 100%);*/
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 18px 18px 4px 18px;
+    max-width: 70%;
+    width: fit-content;
+    word-wrap: break-word;
+}
+
+.lumi-message p {
+    background: transparent;
+    color: #1a1a1a;
+    padding: 10px 16px;
+    border-radius: 18px 18px 18px 4px;
+    max-width: 70%;
+    width: fit-content;
+    word-wrap: break-word;
+    border: none;
+    box-shadow: none;
+}
+
+.lumi-message.typing p {
+    color: #070708;
+    font-style: italic;
+}
+
+.btn-excluir {
+    background: transparent;
+    border: none;
+    color: #3a3f55;
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: all 0.2s;
+    display: none;
+}
+
+.message:hover .btn-excluir {
+    display: inline-block;
+}
+
+.btn-excluir:hover {
+    color: #ff4757;
+}
+
+/* Chat scroll */
+.chat-area::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+    background: #d0d0d0;
+    border-radius: 4px;
+}
+
+.chat-area::-webkit-scrollbar-thumb:hover {
+    background: #00f2fe;
+}
+
+/* --- INPUT SECTION --- */
+.input-section {
+    padding: 20px 0;
+    flex-shrink: 0;
+}
+
+/* mudar cor da cx de texto usuario */
+.input-wrapper {
+    background: #e4f3f8 ;
+    border: 1px solid #d3c4d1;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 8px 16px;
+    gap: 10px;
+    box-shadow: 0 8px 32px rgba(227, 244, 245, 0.1);
+    transition: all 0.3s;
+}
+
+.input-wrapper:focus-within {
+    border-color: #022a2c;
+    box-shadow: 0 8px 32px rgba(0, 242, 254, 0.2);
+}
+
+#texto-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 12px 5px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+#texto-input::placeholder {
+    color: #666;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: #888fb1;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    padding: 0;
+}
+
+.icon-btn:hover:not(:disabled) {
+    color: #00f2fe;
+    background: rgba(0, 242, 254, 0.1);
+    transform: scale(1.1);
+}
+
+.icon-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- ANIMAÇÃO DE FALA --- */
+.logo-falando {
+    filter: drop-shadow(0 0 12px #00f2fe);
+    animation: pulsar 1.2s infinite ease-in-out;
+}
+
+@keyframes pulsar {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.15);
+        opacity: 0.8;
+    }
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .main-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        max-height: 150px;
+        border-right: none;
+        border-bottom: 1px solid #2d303e;
+    }
+
+    .app-container {
+        flex: 1;
+        padding: 15px;
+    }
+
+    .user-message p,
+    .lumi-message p {
+        max-width: 90%;
+    }
+
+    .message {
+        padding: 0 5px;
+    }
+
+    #texto-input {
+        font-size: 0.9rem;
+    }
+
+    .icon-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+}
+
+/* Efeito sutil para quando a Lumi está processando */
+.typing {
+    font-style: italic;
+    opacity: 0.7;
+    border: 1px dashed rgba(0, 242, 254, 0.5) !important;
+}
+
+/* Garante que as mensagens do usuário fiquem alinhadas à direita */
+.user-message {
+    align-self: flex-end;
+    background: #2d303e;
+    margin-left: auto; /* Empurra para a direita */
+    border-bottom-right-radius: 5px;
+}
+
+/* Mensagens da Lumi à esquerda */
+.lumi-message {
+    align-self: flex-start;
+    background: rgba(0, 242, 254, 0.1);
+    margin-right: auto; /* Empurra para a esquerda */
+    border-bottom-left-radius: 5px;
+}
